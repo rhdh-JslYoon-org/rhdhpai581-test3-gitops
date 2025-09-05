@@ -1,0 +1,22 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: rhdhpai581-test3-gitops
+  description: This is GitOps manifest for rhdhpai581-test3   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+  annotations:
+    # ArgoCD apps from this template used rhtap-gitops as the grouping
+    argocd/app-selector: rhtap/gitops=rhdhpai581-test3
+    janus-idp.io/tekton: rhdhpai581-test3 
+    backstage.io/kubernetes-id: rhdhpai581-test3 
+    backstage.io/techdocs-ref: dir:. 
+spec:
+  type: gitops
+  owner: user:default/jslyoon 
+  lifecycle: experimental
+  dependsOn:
+    - component:rhdhpai581-test3  

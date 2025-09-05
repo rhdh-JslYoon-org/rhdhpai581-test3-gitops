@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rhdhpai581-test3-app
+  namespace: ai-rhdh
+  finalizers: ["resources-finalizer.argocd.argoproj.io"]
+spec:
+  project: default
+  source:
+    path: ./components/rhdhpai581-test3/overlays/development
+    repoURL: https://github.com/rhdh-JslYoon-org/rhdhpai581-test3-gitops.git
+    targetRevision: main
+  destination:
+    server: https://api.jdubrick-sep5.devcluster.openshift.com:6443
+    namespace: test-namespace-1
+  syncPolicy:
+    managedNamespaceMetadata:
+      labels:
+        argocd.argoproj.io/managed-by: ai-rhdh
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PruneLast=true
